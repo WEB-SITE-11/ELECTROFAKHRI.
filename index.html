@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELECTROSTOCKFAKHRI - Manajemen Stok Elektronik</title>
+
+<style>
+:root {
+    --green: #16a34a;
+    --dark: #0b1220;
+    --dark2: #111c2e;
+    --light: #f4f7fb;
+    --white: #ffffff;
+    --gray: #64748b;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVBAR */
+header {
+    background: var(--dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #0002;
+}
+
+nav {
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #4ade80;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(135deg, #0b1220, #123b2a);
+    color: white;
+    padding: 90px 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #4ade80;
+}
+
+.hero p {
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+.hero-card {
+    background: #ffffff12;
+    border: 1px solid #ffffff25;
+    padding: 30px;
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-card h3 {
+    margin-bottom: 20px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.stat:last-child {
+    border: none;
+}
+
+.stat strong {
+    color: #4ade80;
+}
+
+/* SECTION */
+section {
+    padding: 75px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: var(--gray);
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #00000008;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* STOCK */
+.stock-section {
+    background: #eaf0f7;
+}
+
+.stock-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000008;
+}
+
+.alert-banner {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: #fef3c7;
+    border-left: 5px solid #f59e0b;
+    color: #92400e;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.alert-banner.aman {
+    background: #dcfce7;
+    border-left-color: #16a34a;
+    color: #166534;
+}
+
+.stock-tools {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.stock-tools input,
+.stock-tools select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    flex: 1;
+    min-width: 150px;
+}
+
+.stock-tools button {
+    padding: 12px 17px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.available {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.low {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.empty {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.action-btn {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.wa-btn {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.stock-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    padding: 18px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.info-card p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.info-card h3 {
+    font-size: 25px;
+}
+
+/* PRICING */
+.pricing-card {
+    max-width: 420px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 25px #0000000c;
+    border-top: 5px solid var(--green);
+}
+
+.price {
+    font-size: 35px;
+    font-weight: bold;
+    color: var(--green);
+    margin: 20px 0;
+}
+
+.pricing-card ul {
+    list-style: none;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.pricing-card li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* CONTACT */
+.contact {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+}
+
+.contact p {
+    color: #cbd5e1;
+    margin: 15px 0 25px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+footer {
+    background: #060b14;
+    color: #94a3b8;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 13px;
+}
+
+.clock {
+    margin-top: 10px;
+    color: #4ade80;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 18px 0;
+    }
+
+    .nav-links {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .stock-info {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">ELECTRO<span>STOCK</span>FAKHRI</div>
+
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#fitur">Fitur</a></li>
+                <li><a href="#stok">Demo Stok</a></li>
+                <li><a href="#harga">Harga</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+    <div class="container hero-content">
+
+        <div>
+            <h1>Kelola Stok Elektronik Jadi Lebih <span>Mudah!</span></h1>
+
+            <p>
+                <strong>Pantau stok, tahu sebelum barang habis.</strong>
+                Sistem manajemen stok elektronik yang membantu pemilik toko
+                mengelola barang, memantau persediaan secara langsung, dan
+                mengetahui produk yang hampir habis atau kosong dengan praktis.
+            </p>
+
+            <a href="#stok" class="btn">Lihat Demo Stok</a>
+        </div>
+
+        <div class="hero-card">
+            <h3>Dashboard Persediaan</h3>
+
+            <div class="stat">
+                <span>Total Produk</span>
+                <strong id="heroTotal">8 Produk</strong>
+            </div>
+
+            <div class="stat">
+                <span>Stok Menipis</span>
+                <strong id="heroLow">0 Produk</strong>
+            </div>
+
+            <div class="stat">
+                <span>Stok Kosong</span>
+                <strong id="heroEmpty">0 Produk</strong>
+            </div>
+
+            <div class="stat">
+                <span>Status Sistem</span>
+                <strong>Aktif</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FITUR -->
+<section id="fitur">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Fitur Unggulan</h2>
+            <p>Solusi praktis untuk membantu pengelolaan stok toko elektronik.</p>
+        </div>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Manajemen Stok</h3>
+                <p>
+                    Pantau jumlah persediaan barang, kategori, dan batas minimal
+                    agar pengelolaan stok menjadi lebih teratur.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Peringatan Stok</h3>
+                <p>
+                    Ketahui produk yang stoknya menipis atau habis sehingga
+                    bisa segera melakukan pengisian ulang sebelum kehabisan.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Ringkasan Data</h3>
+                <p>
+                    Lihat jumlah produk, stok menipis, dan stok kosong
+                    melalui ringkasan dashboard dan banner peringatan.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- DEMO STOK -->
+<section class="stock-section" id="stok">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Demo Manajemen Stok</h2>
+            <p>Coba fitur pengelolaan stok produk elektronik berikut.</p>
+        </div>
+
+        <div class="stock-box">
+
+            <div class="stock-info">
+
+                <div class="info-card">
+                    <p>Total Produk</p>
+                    <h3 id="totalProduk">8</h3>
+                </div>
+
+                <div class="info-card">
+                    <p>Stok Menipis</p>
+                    <h3 id="stokMenipis">0</h3>
+                </div>
+
+                <div class="info-card">
+                    <p>Stok Kosong</p>
+                    <h3 id="stokKosong">0</h3>
+                </div>
+
+            </div>
+
+            <div class="alert-banner" id="restockBanner">
+                Memuat peringatan stok...
+            </div>
+
+            <div class="stock-tools">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari nama, kode, atau kategori produk..."
+                >
+
+                <select id="filterStatus">
+                    <option value="semua">Semua Status</option>
+                    <option value="tersedia">Aman / Tersedia</option>
+                    <option value="menipis">Hampir Habis / Menipis</option>
+                    <option value="habis">Habis / Kosong</option>
+                </select>
+
+                <button class="btn" onclick="resetStock()">
+                    Reset Stok
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Stok</th>
+                            <th>Satuan</th>
+                            <th>Stok Min.</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stockTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Paket Harga</h2>
+            <p>Pilih paket yang sesuai dengan kebutuhan toko Anda.</p>
+        </div>
+
+        <div class="pricing-card">
+            <h3>PAKET BASIC</h3>
+
+            <div class="price">Rp500.000</div>
+
+            <p>Cocok untuk toko elektronik skala kecil dan menengah.</p>
+
+            <ul>
+                <li>✓ Dashboard stok produk</li>
+                <li>✓ Pemantauan persediaan barang</li>
+                <li>✓ Peringatan stok menipis & habis</li>
+                <li>✓ Pencarian & filter produk</li>
+                <li>✓ Tampilan responsif & pelatihan input</li>
+                <li>✓ Tombol restock otomatis WhatsApp</li>
+            </ul>
+
+            <a
+                class="btn"
+                href="https://wa.me/6285695088142?text=Halo%20ELECTROSTOCKFAKHRI%2C%20saya%20tertarik%20pesan%20Paket%20Basic"
+                target="_blank"
+            >
+                Konsultasi / Pesan Sekarang
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Hubungi Kami</h2>
+            <p style="color:#cbd5e1">
+                Tertarik menggunakan sistem manajemen stok elektronik?
+            </p>
+        </div>
+
+        <p>
+            Silakan hubungi kami untuk konsultasi dan informasi lebih lanjut
+            mengenai sistem ELECTROSTOCKFAKHRI.
+        </p>
+
+        <a
+            href="https://wa.me/6285695088142?text=Halo%20ELECTROSTOCKFAKHRI%2C%20saya%20ingin%20konsultasi%20sistem%20stok"
+            target="_blank"
+            class="btn"
+        >
+            Hubungi WhatsApp
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 ELECTROSTOCKFAKHRI. All Rights Reserved.</p>
+
+    <div class="clock">
+        <div id="digitalClock">Memuat jam...</div>
+        <div id="digitalDate"></div>
+    </div>
+</footer>
+
+<script>
+
+/* DATA PRODUK */
+const initialStock = [
+    {
+        kode: "ELK-001",
+        nama: "Smartphone Android",
+        kategori: "Elektronik / Gadget",
+        stok: 8,
+        satuan: "unit",
+        minimal: 5
+    },
+    {
+        kode: "ELK-002",
+        nama: "Charger USB-C",
+        kategori: "Aksesoris Daya",
+        stok: 35,
+        satuan: "unit",
+        minimal: 15
+    },
+    {
+        kode: "ELK-003",
+        nama: "Powerbank 10.000 mAh",
+        kategori: "Aksesoris Daya",
+        stok: 0,
+        satuan: "unit",
+        minimal: 5
+    },
+    {
+        kode: "ELK-004",
+        nama: "Headset Bluetooth",
+        kategori: "Audio",
+        stok: 12,
+        satuan: "unit",
+        minimal: 8
+    },
+    {
+        kode: "ELK-005",
+        nama: "Kabel USB-C",
+        kategori: "Aksesoris Daya",
+        stok: 6,
+        satuan: "unit",
+        minimal: 10
+    },
+    {
+        kode: "ELK-006",
+        nama: "Smartwatch",
+        kategori: "Wearable",
+        stok: 25,
+        satuan: "unit",
+        minimal: 10
+    },
+    {
+        kode: "ELK-007",
+        nama: "Speaker Bluetooth",
+        kategori: "Audio",
+        stok: 5,
+        satuan: "unit",
+        minimal: 8
+    },
+    {
+        kode: "ELK-008",
+        nama: "Mouse Wireless",
+        kategori: "Periferal Komputer",
+        stok: 18,
+        satuan: "unit",
+        minimal: 5
+    }
+];
+
+/* SIMPAN DAN AMBIL DATA */
+const STORAGE_KEY = "electrostockfakhri_stok";
+
+let stockData;
+
+try {
+    const savedStock = localStorage.getItem(STORAGE_KEY);
+    stockData = savedStock ? JSON.parse(savedStock) : null;
+
+    if (!Array.isArray(stockData)) {
+        stockData = null;
+    }
+} catch (error) {
+    stockData = null;
+}
+
+if (!stockData) {
+    stockData = initialStock.map(item => ({ ...item }));
+}
+
+function saveStock() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(stockData)
+    );
+}
+
+/* MENENTUKAN STATUS */
+function getStatus(item) {
+    if (item.stok <= 0) {
+        return "habis";
+    }
+
+    if (item.stok <= item.minimal) {
+        return "menipis";
+    }
+
+    return "tersedia";
+}
+
+/* MENAMPILKAN TABEL */
+function renderStock() {
+    const table = document.getElementById("stockTable");
+
+    const keyword = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filter = document
+        .getElementById("filterStatus")
+        .value;
+
+    table.innerHTML = "";
+
+    const filteredStock = stockData.filter(item => {
+        const cocokNama =
+            item.nama.toLowerCase().includes(keyword);
+
+        const cocokKode =
+            item.kode.toLowerCase().includes(keyword);
+
+        const cocokKategori =
+            (item.kategori || "").toLowerCase().includes(keyword);
+
+        const cocokStatus =
+            filter === "semua" || getStatus(item) === filter;
+
+        return (cocokNama || cocokKode || cocokKategori) && cocokStatus;
+    });
+
+    if (filteredStock.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" style="text-align:center;padding:25px">
+                    Produk tidak ditemukan.
+                </td>
+            </tr>
+        `;
+    }
+
+    filteredStock.forEach(item => {
+        const status = getStatus(item);
+        const satuan = item.satuan || "unit";
+        const kategori = item.kategori || "Elektronik";
+
+        let statusText = "AMAN";
+        let statusClass = "available";
+
+        if (status === "menipis") {
+            statusText = "HAMPIR HABIS";
+            statusClass = "low";
+        }
+
+        if (status === "habis") {
+            statusText = "HABIS";
+            statusClass = "empty";
+        }
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${item.kode}</td>
+            <td>${item.nama}</td>
+            <td>${kategori}</td>
+            <td>${item.stok}</td>
+            <td>${satuan}</td>
+            <td>${item.minimal}</td>
+            <td>
+                <span class="status ${statusClass}">
+                    ${statusText}
+                </span>
+            </td>
+            <td>
+                <button
+                    class="action-btn"
+                    onclick="editStock('${item.kode}')"
+                >
+                    Edit
+                </button>
+
+                <button
+                    class="action-btn wa-btn"
+                    onclick="restockWhatsApp('${item.kode}')"
+                >
+                    Restock
+                </button>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    updateDashboard();
+}
+
+/* UPDATE DASHBOARD & BANNER */
+function updateDashboard() {
+    const total = stockData.length;
+
+    const low = stockData.filter(
+        item => getStatus(item) === "menipis"
+    ).length;
+
+    const empty = stockData.filter(
+        item => getStatus(item) === "habis"
+    ).length;
+
+    const perluRestok = low + empty;
+
+    document.getElementById("totalProduk").textContent = total;
+    document.getElementById("stokMenipis").textContent = low;
+    document.getElementById("stokKosong").textContent = empty;
+
+    document.getElementById("heroTotal").textContent =
+        total + " Produk";
+
+    document.getElementById("heroLow").textContent =
+        low + " Produk";
+
+    document.getElementById("heroEmpty").textContent =
+        empty + " Produk";
+
+    const banner = document.getElementById("restockBanner");
+    if (perluRestok > 0) {
+        banner.classList.remove("aman");
+        banner.textContent =
+            "⚠️ Peringatan: " +
+            low +
+            " barang hampir habis dan " +
+            empty +
+            " barang habis (" +
+            perluRestok +
+            " barang perlu direstok), segera restok!";
+    } else {
+        banner.classList.add("aman");
+        banner.textContent =
+            "✅ Semua stok barang dalam kondisi AMAN.";
+    }
+}
+
+/* EDIT STOK */
+function editStock(kode) {
+    const item = stockData.find(
+        product => product.kode === kode
+    );
+
+    if (!item) return;
+
+    const newStock = prompt(
+        "Masukkan jumlah stok baru untuk " + item.nama,
+        item.stok
+    );
+
+    if (newStock === null) return;
+
+    const jumlah = Number(newStock);
+
+    if (
+        newStock.trim() === "" ||
+        !Number.isInteger(jumlah) ||
+        jumlah < 0
+    ) {
+        alert("Masukkan jumlah stok berupa angka bulat minimal 0.");
+        return;
+    }
+
+    item.stok = jumlah;
+
+    saveStock();
+    renderStock();
+
+    alert("Stok berhasil diperbarui!");
+}
+
+/* RESTOCK MELALUI WHATSAPP */
+function restockWhatsApp(kode) {
+    const item = stockData.find(
+        product => product.kode === kode
+    );
+
+    if (!item) return;
+
+    const satuan = item.satuan || "unit";
+    const message =
+        "Stok " +
+        item.nama +
+        " (" +
+        item.kode +
+        ") tinggal " +
+        item.stok +
+        " " +
+        satuan +
+        ", mohon restok.";
+
+    const url =
+        "https://wa.me/6285695088142?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+/* RESET STOK */
+function resetStock() {
+    const konfirmasi = confirm(
+        "Apakah kamu yakin ingin mengembalikan stok ke data awal?"
+    );
+
+    if (!konfirmasi) return;
+
+    stockData = initialStock.map(item => ({ ...item }));
+
+    saveStock();
+    renderStock();
+
+    alert("Data stok berhasil direset!");
+}
+
+/* PENCARIAN DAN FILTER */
+document
+    .getElementById("searchInput")
+    .addEventListener("input", renderStock);
+
+document
+    .getElementById("filterStatus")
+    .addEventListener("change", renderStock);
+
+/* JAM DIGITAL */
+function updateClock() {
+    const now = new Date();
+
+    const time = now.toLocaleTimeString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+    });
+
+    const date = now.toLocaleDateString("id-ID", {
+        timeZone: "Asia/Jakarta",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    document.getElementById("digitalClock").textContent =
+        "Waktu WIB: " + time;
+
+    document.getElementById("digitalDate").textContent =
+        date;
+}
+
+/* JALANKAN PROGRAM */
+renderStock();
+updateClock();
+
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+</html>
